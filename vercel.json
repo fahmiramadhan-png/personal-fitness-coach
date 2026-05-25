@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/illustrated", "destination": "/index-illustrated.html" },
+    { "source": "/classic",     "destination": "/index.html" }
+  ]
+}

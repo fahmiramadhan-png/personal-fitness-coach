@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1A73E8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Fahmi Coach" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231A73E8'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='90' font-weight='500' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231A73E8'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='90' font-weight='500' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
+<title>Fahmi's Coach</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #F1F3F4; color: #202124; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  button { font-family: inherit; }
+
+  /* Focus ring for accessibility */
+  :focus-visible { outline: 2px solid #1A73E8; outline-offset: 2px; border-radius: 4px; }
+
+  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #FFFFFF; padding-bottom: 90px; padding-top: env(safe-area-inset-top); }
+
+  /* Top */
+  .top { padding: 18px 20px 6px; }
+  .greeting { font-size: 13px; color: #5F6368; margin: 0; }
+  .day-title { font-size: 24px; font-weight: 500; margin: 4px 0 0; color: #202124; letter-spacing: -0.3px; }
+
+  /* Data pills */
+  .data-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 20px 6px; }
+  .data-pill { background: #F8F9FA; border-radius: 12px; padding: 12px 6px; text-align: center; cursor: pointer; transition: background 0.15s; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .data-pill:active { background: #E8EAED; }
+  .data-pill .v { font-size: 15px; font-weight: 500; color: #202124; }
+  .data-pill .l { font-size: 10px; color: #5F6368; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .data-pill.warn .v { color: #B06000; }
+  .data-pill.good .v { color: #137333; }
+  .data-pill.empty .v { color: #9AA0A6; font-weight: 400; }
+
+  /* Load plan strip */
+  .load-strip { padding: 4px 20px 8px; display: flex; justify-content: flex-end; }
+  .load-plan-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1px solid #DADCE0; border-radius: 20px; padding: 7px 14px; font-size: 12px; color: #1A73E8; font-weight: 500; cursor: pointer; min-height: 36px; }
+  .load-plan-btn svg { width: 14px; height: 14px; }
+  .load-plan-btn:active { background: #E8F0FE; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, #1A73E8 0%, #4285F4 100%); border-radius: 16px; padding: 18px; color: white; margin: 14px 20px; }
+  .hero-label { font-size: 11px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 500; }
+  .hero-title { font-size: 19px; font-weight: 500; margin: 6px 0 4px; line-height: 1.3; }
+  .hero-why { font-size: 12px; opacity: 0.92; margin: 0 0 12px; line-height: 1.45; }
+  .hero-stats { display: flex; gap: 16px; font-size: 12px; opacity: 0.95; }
+  .hero-stat { display: flex; align-items: center; gap: 5px; }
+  .hero-stat svg { width: 14px; height: 14px; }
+
+  /* Section header */
+  .section-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #1A73E8; padding: 0 20px; margin: 16px 0 8px; }
+  .section-time { font-size: 11px; color: #9AA0A6; font-weight: 400; }
+
+  /* Exercise row */
+  .ex-list { padding: 0 14px; }
+  .ex-row { display: flex; align-items: center; gap: 12px; padding: 11px; border-radius: 14px; margin-bottom: 4px; cursor: pointer; transition: background 0.15s; min-height: 44px; }
+  .ex-row:active { background: #F8F9FA; }
+  .ex-row.expanded { background: #F8F9FA; border-radius: 14px 14px 0 0; margin-bottom: 0; }
+  .ex-row.done { opacity: 0.55; }
+  .ex-thumb { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ex-thumb svg { width: 24px; height: 24px; }
+  .ex-thumb.yellow { background: #FEF7E0; color: #B06000; }
+  .ex-thumb.red { background: #FCE8E6; color: #B31412; }
+  .ex-thumb.blue { background: #E8F0FE; color: #174EA6; }
+  .ex-thumb.green { background: #E6F4EA; color: #137333; }
+  .ex-thumb.grey { background: #F1F3F4; color: #3C4043; }
+  .ex-info { flex: 1; min-width: 0; }
+  .ex-name { font-size: 14px; font-weight: 500; color: #202124; margin: 0; line-height: 1.3; }
+  .ex-meta { font-size: 12px; color: #5F6368; margin-top: 2px; }
+  .ex-badge { font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 8px; flex-shrink: 0; }
+  .ex-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #DADCE0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ex-check.done { background: #1E8E3E; border-color: #1E8E3E; color: white; }
+  .b-yellow { background: #FEF7E0; color: #B06000; }
+  .b-red { background: #FCE8E6; color: #B31412; }
+  .b-blue { background: #E8F0FE; color: #174EA6; }
+  .b-green { background: #E6F4EA; color: #137333; }
+  .b-grey { background: #F1F3F4; color: #3C4043; }
+
+  /* Expanded card */
+  .expanded-card { background: #F8F9FA; border-radius: 0 0 14px 14px; padding: 0 14px 14px; margin: 0 14px 6px; display: none; }
+  .expanded-card.open { display: block; }
+  .demo-frame { background: #000; border-radius: 12px; overflow: hidden; margin: 4px 0 12px; min-height: 170px; display: flex; justify-content: center; align-items: center; }
+  .ex-video { width: 100%; aspect-ratio: 16/9; border: none; display: block; border-radius: 12px; }
+  .cue-row { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #3C4043; line-height: 1.5; margin-bottom: 8px; padding: 8px 10px; background: white; border-radius: 10px; }
+  .cue-row svg { width: 16px; height: 16px; color: #1A73E8; flex-shrink: 0; margin-top: 1px; }
+  .cue-row.rest svg { color: #B06000; }
+  .set-pills { display: flex; gap: 8px; margin-top: 10px; }
+  .set-pill { flex: 1; padding: 12px 8px; border-radius: 10px; background: white; color: #3C4043; font-size: 13px; font-weight: 500; text-align: center; border: 1px solid #E8EAED; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; }
+  .set-pill.done { background: #E6F4EA; color: #137333; border-color: #1E8E3E; }
+  .set-pill svg { width: 13px; height: 13px; }
+
+  /* Progress bar */
+  .progress-section { padding: 20px; }
+  .progress-bar { height: 8px; background: #F1F3F4; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #1A73E8, #4285F4); transition: width 0.4s; border-radius: 4px; }
+  .progress-text { font-size: 12px; color: #5F6368; margin-top: 8px; text-align: center; }
+
+  /* Action buttons */
+  .actions { padding: 0 20px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .btn-primary { padding: 14px; background: #1A73E8; color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
+  .btn-primary svg { width: 16px; height: 16px; }
+  .btn-secondary { padding: 14px; background: white; color: #3C4043; border: 1px solid #DADCE0; border-radius: 12px; font-size: 14px; font-weight: 500; cursor: pointer; min-height: 44px; }
+  .btn-primary:active { background: #1557B0; }
+  .btn-secondary:active { background: #F8F9FA; }
+
+  /* Bottom nav */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); border-top: 1px solid #F1F3F4; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 100; max-width: 480px; margin: 0 auto; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; color: #9AA0A6; font-size: 10px; font-weight: 500; background: none; border: none; cursor: pointer; min-height: 44px; }
+  .nav-item.active { color: #1A73E8; }
+  .nav-item svg { width: 22px; height: 22px; }
+
+  /* Screens */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Check-in screen */
+  .checkin-card { background: white; margin: 14px 20px; border: 1px solid #F1F3F4; border-radius: 14px; padding: 0 16px; }
+  .checkin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #F1F3F4; }
+  .checkin-row:last-child { border-bottom: none; }
+  .checkin-label { font-size: 14px; color: #3C4043; font-weight: 500; flex-shrink: 0; display: block; }
+  .checkin-sub { font-size: 11px; color: #9AA0A6; margin-top: 2px; display: block; }
+  .checkin-input { padding: 10px 12px; font-size: 16px; border: 1px solid #DADCE0; border-radius: 10px; background: white; color: #202124; width: 90px; text-align: center; }
+  .checkin-input.wide { width: 130px; }
+  .checkin-input:focus { outline: none; border-color: #1A73E8; }
+
+  /* Progress / Stats screen */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px; }
+  .stat-card { border-radius: 14px; padding: 14px; }
+  .stat-card.blue { background: #E8F0FE; }
+  .stat-card.red { background: #FCE8E6; }
+  .stat-card.yellow { background: #FEF7E0; }
+  .stat-card.green { background: #E6F4EA; }
+  .stat-label { font-size: 11px; opacity: 0.85; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .stat-val { font-size: 24px; font-weight: 500; }
+  .stat-card.blue .stat-label, .stat-card.blue .stat-val { color: #174EA6; }
+  .stat-card.red .stat-label, .stat-card.red .stat-val { color: #B31412; }
+  .stat-card.yellow .stat-label, .stat-card.yellow .stat-val { color: #B06000; }
+  .stat-card.green .stat-label, .stat-card.green .stat-val { color: #137333; }
+
+  .history-list { padding: 0 20px; }
+  .history-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F1F3F4; font-size: 13px; }
+  .history-row:last-child { border: none; }
+  .history-date { font-weight: 500; color: #202124; }
+  .history-tags { display: flex; gap: 4px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 500; }
+  .empty { text-align: center; color: #9AA0A6; font-size: 13px; padding: 30px 0; }
+
+  /* Profile screen */
+  .profile-section { padding: 0 20px; }
+  .profile-card { background: #F8F9FA; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .profile-label { font-size: 11px; color: #5F6368; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 4px; }
+  .profile-val { font-size: 14px; color: #202124; }
+  .profile-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+
+  /* Empty workout state */
+  .no-workout { padding: 30px 20px; text-align: center; }
+  .no-workout svg { width: 48px; height: 48px; color: #DADCE0; margin-bottom: 12px; }
+  .no-workout p { color: #5F6368; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+
+  /* Load plan modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
+  .modal-overlay.hidden { display: none; }
+  .modal-card { background: white; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .modal-card h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; color: #202124; }
+  .modal-card p { font-size: 13px; color: #5F6368; margin: 0 0 14px; line-height: 1.5; }
+  .plan-textarea { width: 100%; height: 150px; border: 1px solid #DADCE0; border-radius: 10px; padding: 10px; font-size: 12px; font-family: "SF Mono", "Fira Code", monospace; resize: vertical; color: #202124; }
+  .plan-textarea:focus { outline: none; border-color: #1A73E8; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .modal-actions .btn-primary { flex: 1; }
+  .modal-actions .btn-secondary { flex: 1; }
+
+  /* Muscle pulse animation */
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; r: 4; }
+    50% { opacity: 1; r: 7; }
+  }
+  .muscle-pulse { animation: pulse 1.5s ease-in-out infinite; transform-origin: center; }
+
+  /* Anime.js SVG transform support */
+  .anim-el { transform-box: fill-box; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TODAY SCREEN -->
+  <div class="screen active" id="screen-today">
+    <div class="top">
+      <p class="greeting" id="greeting-text">Good morning</p>
+      <h2 class="day-title" id="day-title">Let's get to it, Fahmi</h2>
+    </div>
+
+    <div class="data-strip">
+      <div class="data-pill" id="pill-sleep" role="button" aria-label="Sleep — tap to check in" tabindex="0" onclick="goTo('checkin')">
+        <div class="v">—</div><div class="l">Sleep</div>
+      </div>
+      <div class="data-pill" id="pill-rhr" role="button" aria-label="Resting HR — tap to check in" tabindex="0" onclick="goTo('checkin')">
+        <div class="v">—</div><div class="l">RHR</div>
+      </div>
+      <div class="data-pill" id="pill-sore" role="button" aria-label="Soreness — tap to check in" tabindex="0" onclick="goTo('checkin')">
+        <div class="v">—</div><div class="l">Sore</div>
+      </div>
+      <div class="data-pill" id="pill-energy" role="button" aria-label="Energy — tap to check in" tabindex="0" onclick="goTo('checkin')">
+        <div class="v">—</div><div class="l">Energy</div>
+      </div>
+    </div>
+
+    <div class="load-strip">
+      <button class="load-plan-btn" onclick="openPlanModal()" aria-label="Load workout plan from coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Load coach's plan
+      </button>
+    </div>
+
+    <div id="workout-content"></div>
+  </div>
+
+  <!-- CHECK-IN SCREEN -->
+  <div class="screen" id="screen-checkin">
+    <div class="top">
+      <p class="greeting" id="checkin-date">Today</p>
+      <h2 class="day-title">Morning check-in</h2>
+    </div>
+    <p style="font-size: 13px; color: #5F6368; padding: 0 20px; margin: 0 0 8px; line-height: 1.5;">Four numbers and you're done. Tap a quick option or type your own.</p>
+
+    <div class="checkin-card">
+      <div class="checkin-row">
+        <label for="in-sleep">
+          <span class="checkin-label">Sleep</span>
+          <span class="checkin-sub">Hours last night</span>
+        </label>
+        <input class="checkin-input" type="number" step="0.5" id="in-sleep" placeholder="7" inputmode="decimal" aria-label="Sleep hours" />
+      </div>
+      <div class="checkin-row">
+        <label for="in-rhr">
+          <span class="checkin-label">Resting HR</span>
+          <span class="checkin-sub">From your watch this morning</span>
+        </label>
+        <input class="checkin-input" type="number" id="in-rhr" placeholder="60" inputmode="numeric" aria-label="Resting heart rate in bpm" />
+      </div>
+      <div class="checkin-row">
+        <label for="in-sore">
+          <span class="checkin-label">Soreness</span>
+          <span class="checkin-sub">1 = none, 10 = can't move</span>
+        </label>
+        <input class="checkin-input" type="number" min="1" max="10" id="in-sore" placeholder="1" inputmode="numeric" aria-label="Soreness level 1 to 10" />
+      </div>
+      <div class="checkin-row">
+        <label for="in-where">
+          <span class="checkin-label">Sore where?</span>
+          <span class="checkin-sub">Skip if soreness is 1</span>
+        </label>
+        <input class="checkin-input wide" type="text" id="in-where" placeholder="legs, none..." aria-label="Where are you sore" />
+      </div>
+      <div class="checkin-row">
+        <label for="in-energy">
+          <span class="checkin-label">Energy</span>
+          <span class="checkin-sub">1 = dead, 10 = ready to run</span>
+        </label>
+        <input class="checkin-input" type="number" min="1" max="10" id="in-energy" placeholder="6" inputmode="numeric" aria-label="Energy level 1 to 10" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="submitCheckin()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Get today's workout
+      </button>
+      <button class="btn-secondary" onclick="saveCheckinOnly()">Save check-in only</button>
+    </div>
+    <p style="font-size: 12px; color: #9AA0A6; padding: 0 20px 20px; text-align: center; line-height: 1.5;">"Get today's workout" copies your numbers + a JSON prompt. Paste it to your coach, then use "Load coach's plan" to import the response.</p>
+  </div>
+
+  <!-- PROGRESS SCREEN -->
+  <div class="screen" id="screen-progress">
+    <div class="top">
+      <p class="greeting">Your progress, Fahmi</p>
+      <h2 class="day-title">Numbers don't lie</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card blue"><div class="stat-label">Avg sleep (7d)</div><div class="stat-val" id="stat-sleep">—</div></div>
+      <div class="stat-card red"><div class="stat-label">Avg RHR (7d)</div><div class="stat-val" id="stat-rhr">—</div></div>
+      <div class="stat-card yellow"><div class="stat-label">Check-ins</div><div class="stat-val" id="stat-checkins">0</div></div>
+      <div class="stat-card green"><div class="stat-label">Streak</div><div class="stat-val" id="stat-streak">0</div></div>
+    </div>
+    <div class="section-title"><span>Recent check-ins</span></div>
+    <div class="history-list" id="history-list"><div class="empty">No check-ins logged yet.<br/>Open Check-in and log your first numbers.</div></div>
+  </div>
+
+  <!-- PROFILE SCREEN -->
+  <div class="screen" id="screen-profile">
+    <div class="top">
+      <p class="greeting">Coach profile</p>
+      <h2 class="day-title">About Fahmi</h2>
+    </div>
+    <div class="profile-section">
+      <div class="profile-card">
+        <div class="profile-label">Primary goal</div>
+        <div class="profile-val">Visible / strong core, eventually abs</div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-label">Stats</div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Age</span><span style="font-size: 14px; font-weight: 500;">35</span></div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Weight</span><span style="font-size: 14px; font-weight: 500;">70 kg</span></div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Level</span><span style="font-size: 14px; font-weight: 500;">Beginner</span></div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-label">Training</div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Equipment</span><span style="font-size: 14px; font-weight: 500;">Full gym</span></div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Days/week</span><span style="font-size: 14px; font-weight: 500;">4-5</span></div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Session</span><span style="font-size: 14px; font-weight: 500;">60 min</span></div>
+        <div class="profile-row"><span style="font-size: 13px; color: #5F6368;">Loves</span><span style="font-size: 14px; font-weight: 500;">Running</span></div>
+      </div>
+      <div class="profile-card" style="background: #FEF7E0;">
+        <div class="profile-label" style="color: #B06000;">Active limitation</div>
+        <div class="profile-val" style="color: #B06000;">Plantar fasciitis — no impact, no running. Recovering ~1 week.</div>
+      </div>
+      <div class="actions" style="padding: 4px 0;">
+        <button class="btn-secondary" onclick="resetWorkout()">Reset today's progress</button>
+        <button class="btn-secondary" onclick="if(confirm('Delete all data?')) clearAll()" style="color: #B31412;">Clear all data</button>
+      </div>
+      <p style="font-size: 11px; color: #9AA0A6; text-align: center; padding: 14px 0;">Fahmi's Coach · v2.0</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-item active" data-tab="today" onclick="goTo('today')" aria-label="Today's workout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-item" data-tab="checkin" onclick="goTo('checkin')" aria-label="Morning check-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Check-in</span>
+    </button>
+    <button class="nav-item" data-tab="progress" onclick="goTo('progress')" aria-label="Progress and history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="nav-item" data-tab="profile" onclick="goTo('profile')" aria-label="Coach profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- LOAD PLAN MODAL -->
+<div class="modal-overlay hidden" id="load-modal" role="dialog" aria-modal="true" aria-label="Load workout plan">
+  <div class="modal-card">
+    <h3>Load coach's workout</h3>
+    <p>Paste the JSON your coach sent back. It should start with <code style="font-size:11px;background:#F1F3F4;padding:1px 4px;border-radius:4px;">{</code> and include title, warmup, main, and cooldown.</p>
+    <textarea class="plan-textarea" id="plan-paste" placeholder='{"title":"Upper body + core","why":"...","duration":45,"difficulty":4,"warmup":[...],"main":[...],"cooldown":[ ...]}' aria-label="Paste workout JSON here"></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closePlanModal()">Cancel</button>
+      <button class="btn-primary" onclick="loadFromPaste()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Load workout
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+// ============ DEFAULT WORKOUT ============
+const DEFAULT_WORKOUT = {
+  date: new Date().toISOString().split('T')[0],
+  title: "Upper body + core, easy pace",
+  why: "6h sleep + plantar fasciitis: easy pace, seated work only, no impact.",
+  duration: 45,
+  difficulty: 3,
+  warmup: [
+    { name: "Arm circles", detail: "1 min · shoulders", svg: "armCircles", category: "yellow", cue: "Big slow circles. 30s forward, 30s back. Loosens the shoulders.", sets: 1 },
+    { name: "Cat-cow", detail: "10 reps · spine", svg: "catCow", category: "yellow", cue: "Hands and knees. Arch your back up, then let it sag. Wakes up the spine.", sets: 1 },
+    { name: "Band pull-aparts", detail: "12 reps · back", svg: "pullAparts", category: "yellow", cue: "Arms straight out front. Pull the band apart to chest. Squeeze shoulder blades.", sets: 1 },
+    { name: "Dead bug", detail: "6 per side · core", svg: "deadBug", category: "yellow", cue: "Lie on back. Extend opposite arm + leg. Keep lower back pressed to floor.", sets: 1 }
+  ],
+  main: [
+    { name: "Seated DB shoulder press", detail: "2 × 10 · 6-8 kg", svg: "shoulderPress", muscles: ["Shoulders", "Triceps"], category: "red", cue: "Sit tall, ribs down. Press straight up over your head — don't arch your back.", rest: "Rest 90 sec between sets.", sets: 2 },
+    { name: "Chest-supported DB row", detail: "2 × 10 · 6-8 kg", svg: "chestRow", muscles: ["Back", "Biceps"], category: "blue", cue: "Set bench at 30°, lie face-down. Pull weights with your elbows, not hands.", rest: "Rest 90 sec.", sets: 2 },
+    { name: "Lat pulldown", detail: "2 × 10 · light", svg: "latPull", muscles: ["Lats", "Biceps"], category: "blue", cue: "Chest up. Pull the bar to your collarbone, not behind your neck.", rest: "Rest 90 sec.", sets: 2 },
+    { name: "Machine chest press", detail: "2 × 10 · light", svg: "chestPress", muscles: ["Chest", "Triceps"], category: "red", cue: "Full lockout at the top. Control the return — don't let it slam back.", rest: "Rest 90 sec.", sets: 2 },
+    { name: "Lying leg raises", detail: "2 × 8 · core", svg: "legRaise", muscles: ["Lower abs"], category: "green", cue: "Lie on back, hands under your hips. Lift legs slow, lower slow. Don't arch.", rest: "Rest 60 sec.", sets: 2 },
+    { name: "Forearm plank", detail: "2 × 20 sec", svg: "plank", muscles: ["Whole core"], category: "green", cue: "Straight line head to heels. Brace your stomach like someone's about to punch it.", rest: "Rest 60 sec.", sets: 2 }
+  ],
+  cooldown: [
+    { name: "Doorway chest stretch", detail: "30s per side", svg: "chestStretch", category: "grey", cue: "Forearm on doorframe, step through. Opens the chest after pressing.", sets: 1 },
+    { name: "Lying spinal twist", detail: "30s per side", svg: "spinalTwist", category: "grey", cue: "On your back. Drop one knee across the body. Other shoulder stays down.", sets: 1 },
+    { name: "Child's pose", detail: "1 min", svg: "childsPose", category: "grey", cue: "Knees wide, sit back. Long slow breaths. You earned it.", sets: 1 }
+  ]
+};
+
+// ============ SVG ILLUSTRATIONS — Anime.js powered, proper human figures ============
+// Skin: #FFCBA4  Hair: #3D2B1F  Pupil: #1A237E  Outline: #C68642
+// Shirt: yellow=#FDD835 red=#E53935 blue=#1E88E5 green=#43A047 grey=#90A4AE
+// Pants: #37474F  Equipment: #3D2B1F
+const SVGS = {
+
+  // ── 1. ARM CIRCLES — standing front, both arms spin ──────────────────────
+  armCircles: `<svg viewBox="0 0 180 188" width="150" height="157">
+  <ellipse cx="90" cy="185" rx="34" ry="5" fill="#E8EAED"/>
+  <!-- legs -->
+  <path d="M74 148 Q71 166 68 183 Q75 187 81 183 Q83 165 85 150Z" fill="#37474F"/>
+  <path d="M106 148 Q109 166 112 183 Q118 187 113 183 Q111 165 107 150Z" fill="#37474F"/>
+  <!-- shorts -->
+  <path d="M69 112 Q67 133 72 148 Q90 153 108 148 Q113 133 111 112Z" fill="#455A64"/>
+  <!-- shirt -->
+  <path d="M64 64 L61 116 Q90 121 119 116 L116 64 Q90 59 64 64Z" fill="#FDD835" stroke="#F9A825" stroke-width="0.5"/>
+  <!-- left arm: extends left from shoulder (64,80), rotates around right edge -->
+  <g id="armc-larm" class="anim-el" style="transform-origin:100% 44%">
+    <path d="M20 73 Q16 79 20 86 L64 83 L64 76Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="17" cy="79" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- right arm: extends right from shoulder (116,80), rotates around left edge -->
+  <g id="armc-rarm" class="anim-el" style="transform-origin:0% 44%">
+    <path d="M160 73 Q164 79 160 86 L116 83 L116 76Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="163" cy="79" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- neck -->
+  <path d="M83 53 L97 53 L98 64 L82 64Z" fill="#FFCBA4"/>
+  <!-- head -->
+  <ellipse cx="90" cy="35" rx="20" ry="22" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M70 32 Q72 10 90 7 Q108 10 110 32 Q103 18 90 16 Q77 18 70 32Z" fill="#3D2B1F"/>
+  <!-- ears -->
+  <ellipse cx="70" cy="36" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="110" cy="36" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eyes -->
+  <ellipse cx="82" cy="34" rx="5" ry="5" fill="white"/><ellipse cx="98" cy="34" rx="5" ry="5" fill="white"/>
+  <circle cx="83" cy="35" r="2.5" fill="#1A237E"/><circle cx="99" cy="35" r="2.5" fill="#1A237E"/>
+  <circle cx="83.8" cy="34.2" r="1" fill="white"/><circle cx="99.8" cy="34.2" r="1" fill="white"/>
+  <!-- eyebrows -->
+  <path d="M77 28 Q82 25 87 28" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M93 28 Q98 25 103 28" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- nose + smile -->
+  <path d="M87 41 Q90 45 93 41" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M84 49 Q90 54 96 49" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- muscle dots -->
+  <circle cx="71" cy="79" r="5" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="109" cy="79" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 2. CAT-COW — profile all-fours, spine morphs ─────────────────────────
+  catCow: `<svg viewBox="0 0 220 140" width="180" height="115">
+  <rect x="28" y="114" width="168" height="6" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <!-- rear calves -->
+  <path d="M54 90 Q52 104 50 115 Q57 117 62 115 Q62 104 62 90Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- rear thighs -->
+  <path d="M55 72 Q52 83 53 90 Q59 92 63 90 Q64 83 63 73Z" fill="#37474F"/>
+  <!-- front forearms -->
+  <path d="M156 90 Q154 104 152 115 Q159 117 164 115 Q164 104 164 90Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- front upper arms -->
+  <path d="M158 72 Q155 83 155 90 Q161 92 165 90 Q166 83 165 73Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- torso — static, filled body shape -->
+  <path d="M62 72 Q62 58 90 55 Q130 52 158 60 Q158 72 158 84 Q130 88 90 90 Q62 88 62 84Z" fill="#FDD835" stroke="#F9A825" stroke-width="1"/>
+  <!-- animated spine curve (drawn on top of torso) -->
+  <path id="catcow-back" fill="none" stroke="#C68642" stroke-width="2.5" stroke-linecap="round"
+    d="M62 68 C90 50, 130 50, 158 68"/>
+  <!-- neck -->
+  <path d="M158 60 Q168 62 172 72 Q168 78 158 76Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- head (facing right) -->
+  <ellipse cx="184" cy="60" rx="17" ry="15" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M167 54 Q170 42 184 40 Q198 42 200 56 Q194 46 184 45 Q174 46 167 54Z" fill="#3D2B1F"/>
+  <!-- ear -->
+  <ellipse cx="178" cy="70" rx="3" ry="4" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eye -->
+  <ellipse cx="193" cy="58" rx="4" ry="4" fill="white"/><circle cx="194" cy="59" r="2" fill="#1A237E"/>
+  <circle cx="194.5" cy="58.2" r="0.8" fill="white"/>
+  <!-- mouth -->
+  <path d="M194 65 Q197 68 200 66" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- muscle dots on spine -->
+  <circle cx="95" cy="71" r="5" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="125" cy="67" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 3. PULL-APARTS — standing front, arms pull band ──────────────────────
+  pullAparts: `<svg viewBox="0 0 220 165" width="180" height="135">
+  <ellipse cx="110" cy="162" rx="34" ry="5" fill="#E8EAED"/>
+  <!-- legs -->
+  <path d="M94 124 Q91 144 88 160 Q95 164 101 160 Q103 142 104 126Z" fill="#37474F"/>
+  <path d="M126 124 Q129 144 132 160 Q138 164 133 160 Q131 142 128 126Z" fill="#37474F"/>
+  <!-- shorts -->
+  <path d="M88 98 Q86 118 91 126 Q110 131 129 126 Q134 118 132 98Z" fill="#455A64"/>
+  <!-- shirt -->
+  <path d="M84 58 L81 102 Q110 107 139 102 L136 58 Q110 53 84 58Z" fill="#FDD835" stroke="#F9A825" stroke-width="0.5"/>
+  <!-- left arm group -->
+  <g id="pulla-larm" class="anim-el">
+    <path d="M84 73 Q58 72 38 70 Q34 76 38 80 Q58 79 84 78Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="34" cy="75" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- right arm group -->
+  <g id="pulla-rarm" class="anim-el">
+    <path d="M136 73 Q162 72 182 70 Q186 76 182 80 Q162 79 136 78Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="186" cy="75" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- resistance band -->
+  <line id="pulla-band" x1="38" y1="75" x2="186" y2="75" stroke="#EA4335" stroke-width="3" stroke-linecap="round" stroke-dasharray="5,4" opacity="0.8"/>
+  <!-- neck -->
+  <path d="M103 48 L117 48 L118 58 L102 58Z" fill="#FFCBA4"/>
+  <!-- head -->
+  <ellipse cx="110" cy="30" rx="20" ry="22" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M90 27 Q92 5 110 2 Q128 5 130 27 Q123 13 110 11 Q97 13 90 27Z" fill="#3D2B1F"/>
+  <!-- ears -->
+  <ellipse cx="90" cy="31" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="130" cy="31" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eyes -->
+  <ellipse cx="102" cy="29" rx="5" ry="5" fill="white"/><ellipse cx="118" cy="29" rx="5" ry="5" fill="white"/>
+  <circle cx="103" cy="30" r="2.5" fill="#1A237E"/><circle cx="119" cy="30" r="2.5" fill="#1A237E"/>
+  <circle cx="103.8" cy="29.2" r="1" fill="white"/><circle cx="119.8" cy="29.2" r="1" fill="white"/>
+  <!-- eyebrows -->
+  <path d="M97 23 Q102 20 107 23" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M113 23 Q118 20 123 23" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- nose + smile -->
+  <path d="M107 36 Q110 40 113 36" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M105 44 Q110 49 115 44" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- muscle dots -->
+  <circle cx="97" cy="75" r="5" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="123" cy="75" r="5" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="110" cy="85" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 4. DEAD BUG — supine, arm + opposite leg extend ──────────────────────
+  deadBug: `<svg viewBox="0 0 240 145" width="200" height="121">
+  <rect x="18" y="108" width="168" height="7" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <!-- mat -->
+  <rect x="18" y="114" width="168" height="5" rx="2" fill="#BBDEFB" opacity="0.5"/>
+  <!-- torso -->
+  <path d="M28 84 Q28 76 60 74 Q120 72 148 76 Q152 84 148 96 Q120 98 60 98 Q28 96 28 88Z" fill="#FDD835" stroke="#F9A825" stroke-width="1"/>
+  <!-- head (lying, facing right) -->
+  <ellipse cx="174" cy="89" rx="18" ry="16" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M157 82 Q160 70 174 68 Q188 70 190 82 Q185 74 174 73 Q163 74 157 82Z" fill="#3D2B1F"/>
+  <!-- ears -->
+  <ellipse cx="174" cy="105" rx="4" ry="3" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eye -->
+  <ellipse cx="182" cy="87" rx="4" ry="4" fill="white"/><circle cx="183" cy="88" r="2" fill="#1A237E"/>
+  <circle cx="183.5" cy="87.3" r="0.8" fill="white"/>
+  <!-- smile -->
+  <path d="M180 96 Q184 99 188 97" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- static left arm (resting) -->
+  <path d="M28 80 Q22 74 18 68 Q22 65 26 68 Q30 74 34 80Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- animated right arm (extends up) -->
+  <g id="dbug-rarm" class="anim-el">
+    <path d="M128 76 Q130 60 134 42 Q140 40 143 44 Q140 62 136 78Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="141" cy="39" rx="5" ry="6" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- static right leg (bent, resting) -->
+  <path d="M60 96 Q62 108 65 114 Q72 116 76 114 Q74 108 72 96Z" fill="#37474F"/>
+  <!-- animated left leg (extends out) -->
+  <g id="dbug-lleg" class="anim-el">
+    <path d="M40 94 Q28 100 16 106 Q14 114 20 114 Q32 108 44 100Z" fill="#37474F"/>
+    <path d="M44 100 Q36 108 26 112 Q25 117 30 117 Q40 113 48 106Z" fill="#37474F"/>
+    <ellipse cx="22" cy="115" rx="9" ry="4" fill="#212121" transform="rotate(-10 22 115)"/>
+  </g>
+  <!-- muscle dots -->
+  <circle cx="80" cy="84" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="108" cy="84" r="6" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 5. SHOULDER PRESS — seated front, arms press overhead ────────────────
+  shoulderPress: `<svg viewBox="0 0 180 225" width="140" height="175">
+  <!-- bench -->
+  <rect x="42" y="120" width="96" height="14" rx="5" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1"/>
+  <rect x="48" y="134" width="10" height="72" rx="4" fill="#9E9E9E"/>
+  <rect x="122" y="134" width="10" height="72" rx="4" fill="#9E9E9E"/>
+  <rect x="38" y="200" width="28" height="8" rx="3" fill="#757575"/>
+  <rect x="114" y="200" width="28" height="8" rx="3" fill="#757575"/>
+  <!-- legs -->
+  <path d="M72 134 Q69 158 67 190 Q74 193 80 190 Q82 160 83 134Z" fill="#37474F"/>
+  <path d="M108 134 Q111 158 113 190 Q119 193 114 190 Q112 160 109 134Z" fill="#37474F"/>
+  <!-- torso -->
+  <path d="M64 72 L61 122 Q90 127 119 122 L116 72 Q90 67 64 72Z" fill="#E53935" stroke="#C62828" stroke-width="0.5"/>
+  <!-- neck -->
+  <path d="M83 61 L97 61 L98 72 L82 72Z" fill="#FFCBA4"/>
+  <!-- left arm group (press up) -->
+  <g id="spress-larm" class="anim-el">
+    <path d="M64 86 Q52 82 44 76 Q40 82 44 86 Q52 88 64 92Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M44 76 Q38 68 36 58 Q42 55 46 58 Q48 68 50 76Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- dumbbell -->
+    <rect x="28" y="52" width="22" height="10" rx="4" fill="#3D2B1F"/>
+    <rect x="24" y="49" width="8" height="16" rx="3" fill="#212121"/>
+    <rect x="46" y="49" width="8" height="16" rx="3" fill="#212121"/>
+  </g>
+  <!-- right arm group (press up) -->
+  <g id="spress-rarm" class="anim-el">
+    <path d="M116 86 Q128 82 136 76 Q140 82 136 86 Q128 88 116 92Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M136 76 Q142 68 144 58 Q138 55 134 58 Q132 68 130 76Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- dumbbell -->
+    <rect x="130" y="52" width="22" height="10" rx="4" fill="#3D2B1F"/>
+    <rect x="126" y="49" width="8" height="16" rx="3" fill="#212121"/>
+    <rect x="148" y="49" width="8" height="16" rx="3" fill="#212121"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="90" cy="42" rx="20" ry="22" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M70 39 Q72 17 90 14 Q108 17 110 39 Q103 25 90 23 Q77 25 70 39Z" fill="#3D2B1F"/>
+  <!-- ears -->
+  <ellipse cx="70" cy="43" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="110" cy="43" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eyes -->
+  <ellipse cx="82" cy="41" rx="5" ry="5" fill="white"/><ellipse cx="98" cy="41" rx="5" ry="5" fill="white"/>
+  <circle cx="83" cy="42" r="2.5" fill="#1A237E"/><circle cx="99" cy="42" r="2.5" fill="#1A237E"/>
+  <circle cx="83.8" cy="41.2" r="1" fill="white"/><circle cx="99.8" cy="41.2" r="1" fill="white"/>
+  <!-- eyebrows -->
+  <path d="M77 35 Q82 32 87 35" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M93 35 Q98 32 103 35" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- nose + smile -->
+  <path d="M87 48 Q90 52 93 48" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M84 56 Q90 61 96 56" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- muscle dots -->
+  <circle cx="72" cy="86" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="108" cy="86" r="6" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 6. CHEST ROW — prone on incline bench, arm rows ──────────────────────
+  chestRow: `<svg viewBox="0 0 240 175" width="195" height="142">
+  <!-- bench frame -->
+  <rect x="25" y="62" width="68" height="95" rx="5" fill="#F5F5F5" stroke="#E0E0E0" stroke-width="1.5"/>
+  <line x1="25" y1="110" x2="93" y2="110" stroke="#E0E0E0" stroke-width="1.5"/>
+  <!-- incline pad -->
+  <path d="M26 78 Q60 68 172 55 Q174 64 172 68 Q60 80 26 90Z" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1" rx="6"/>
+  <!-- torso on bench -->
+  <path d="M38 78 Q80 68 165 57 Q168 68 165 74 Q80 84 38 94Z" fill="#1E88E5" stroke="#1565C0" stroke-width="0.8"/>
+  <!-- rear leg (left, hanging off bench) -->
+  <path d="M54 90 Q55 105 58 118 Q65 120 69 118 Q67 106 65 90Z" fill="#37474F"/>
+  <path d="M58 118 Q58 126 60 130 Q66 131 69 128 Q68 124 69 118Z" fill="#37474F"/>
+  <!-- front leg -->
+  <path d="M80 86 Q82 100 84 112 Q90 114 94 112 Q93 100 90 86Z" fill="#37474F"/>
+  <!-- head (facing left/down, profile) -->
+  <ellipse cx="33" cy="63" rx="16" ry="14" fill="#FFCBA4" stroke="#C68642" stroke-width="1" transform="rotate(-15 33 63)"/>
+  <!-- hair -->
+  <path d="M22 54 Q25 42 35 40 Q45 42 47 54 Q42 46 35 45 Q28 46 22 54Z" fill="#3D2B1F" transform="rotate(-15 35 50)"/>
+  <!-- ear -->
+  <ellipse cx="40" cy="72" rx="3" ry="4" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7" transform="rotate(-15 40 72)"/>
+  <!-- eye -->
+  <ellipse cx="26" cy="60" rx="4" ry="4" fill="white" transform="rotate(-15 26 60)"/>
+  <circle cx="26" cy="61" r="2" fill="#1A237E" transform="rotate(-15 26 61)"/>
+  <!-- animated rowing arm -->
+  <g id="crow-arm" class="anim-el">
+    <path d="M165 64 Q182 62 196 58 Q198 65 196 68 Q182 72 165 72Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M196 58 Q210 56 216 60 Q218 67 216 70 Q210 68 196 68Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- dumbbell -->
+    <rect x="215" y="55" width="18" height="9" rx="3" fill="#3D2B1F"/>
+    <rect x="211" y="52" width="7" height="15" rx="2.5" fill="#212121"/>
+    <rect x="229" y="52" width="7" height="15" rx="2.5" fill="#212121"/>
+  </g>
+  <!-- muscle dots -->
+  <circle cx="110" cy="68" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="140" cy="64" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="162" cy="60" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 7. LAT PULLDOWN — seated front, pulls bar to collarbone ──────────────
+  latPull: `<svg viewBox="0 0 180 232" width="140" height="181">
+  <!-- machine frame -->
+  <path d="M20 18 L160 18" stroke="#9E9E9E" stroke-width="5" stroke-linecap="round"/>
+  <line x1="20" y1="18" x2="20" y2="35" stroke="#9E9E9E" stroke-width="3"/>
+  <line x1="160" y1="18" x2="160" y2="35" stroke="#9E9E9E" stroke-width="3"/>
+  <!-- cable -->
+  <line x1="90" y1="18" x2="90" y2="58" stroke="#9E9E9E" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <!-- bar (animated, moves down) -->
+  <g id="lpull-bar">
+    <rect x="52" y="52" width="76" height="12" rx="6" fill="#3D2B1F"/>
+    <rect x="44" y="48" width="10" height="20" rx="4" fill="#212121"/>
+    <rect x="126" y="48" width="10" height="20" rx="4" fill="#212121"/>
+  </g>
+  <!-- bench/seat -->
+  <rect x="40" y="152" width="100" height="16" rx="6" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1"/>
+  <rect x="46" y="168" width="12" height="50" rx="4" fill="#9E9E9E"/>
+  <rect x="122" y="168" width="12" height="50" rx="4" fill="#9E9E9E"/>
+  <!-- legs -->
+  <path d="M74 168 Q71 190 69 215 Q76 218 82 215 Q83 192 84 168Z" fill="#37474F"/>
+  <path d="M106 168 Q109 190 111 215 Q117 218 112 215 Q110 192 107 168Z" fill="#37474F"/>
+  <!-- thigh pad over legs -->
+  <rect x="42" y="150" width="96" height="24" rx="8" fill="#E0E0E0" stroke="#BDBDBD" stroke-width="1" opacity="0.7"/>
+  <!-- torso -->
+  <path d="M64 85 L61 152 Q90 157 119 152 L116 85 Q90 80 64 85Z" fill="#1E88E5" stroke="#1565C0" stroke-width="0.5"/>
+  <!-- neck -->
+  <path d="M83 74 L97 74 L98 85 L82 85Z" fill="#FFCBA4"/>
+  <!-- left arm (pulls down) -->
+  <g id="lpull-larm" class="anim-el">
+    <path d="M64 98 Q52 80 50 64 Q57 60 62 64 Q64 80 68 98Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="50" cy="62" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- right arm (pulls down) -->
+  <g id="lpull-rarm" class="anim-el">
+    <path d="M116 98 Q128 80 130 64 Q123 60 118 64 Q116 80 112 98Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="130" cy="62" rx="6" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="90" cy="55" rx="20" ry="22" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M70 52 Q72 30 90 27 Q108 30 110 52 Q103 38 90 36 Q77 38 70 52Z" fill="#3D2B1F"/>
+  <ellipse cx="70" cy="56" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="110" cy="56" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="82" cy="54" rx="5" ry="5" fill="white"/><ellipse cx="98" cy="54" rx="5" ry="5" fill="white"/>
+  <circle cx="83" cy="55" r="2.5" fill="#1A237E"/><circle cx="99" cy="55" r="2.5" fill="#1A237E"/>
+  <circle cx="83.8" cy="54.2" r="1" fill="white"/><circle cx="99.8" cy="54.2" r="1" fill="white"/>
+  <path d="M77 48 Q82 45 87 48" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M93 48 Q98 45 103 48" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M87 61 Q90 65 93 61" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M84 69 Q90 74 96 69" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="73" cy="132" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="107" cy="132" r="6" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 8. CHEST PRESS — seated at machine, profile, arms push ───────────────
+  chestPress: `<svg viewBox="0 0 240 175" width="195" height="142">
+  <!-- seat back -->
+  <rect x="18" y="55" width="18" height="90" rx="6" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1.5"/>
+  <!-- seat -->
+  <rect x="18" y="138" width="68" height="16" rx="6" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="1.5"/>
+  <!-- seat legs -->
+  <rect x="22" y="154" width="12" height="20" rx="4" fill="#9E9E9E"/>
+  <rect x="72" y="154" width="12" height="20" rx="4" fill="#9E9E9E"/>
+  <!-- man's leg -->
+  <path d="M55 154 Q55 168 57 175 Q64 177 68 175 Q67 168 66 154Z" fill="#37474F"/>
+  <path d="M68 154 Q71 168 73 175 Q79 177 74 175 Q72 168 71 154Z" fill="#37474F"/>
+  <!-- torso -->
+  <path d="M36 70 L36 140 Q55 144 80 140 L80 70 Q60 65 36 70Z" fill="#E53935" stroke="#C62828" stroke-width="0.5"/>
+  <!-- neck -->
+  <path d="M50 58 L66 58 L66 70 L50 70Z" fill="#FFCBA4"/>
+  <!-- head (profile facing right) -->
+  <ellipse cx="64" cy="43" rx="18" ry="20" fill="#FFCBA4" stroke="#C68642" stroke-width="1" transform="rotate(5 64 43)"/>
+  <!-- hair -->
+  <path d="M46 36 Q50 20 64 18 Q78 20 80 36 Q74 26 64 25 Q54 26 46 36Z" fill="#3D2B1F" transform="rotate(5 64 28)"/>
+  <!-- ear -->
+  <ellipse cx="47" cy="47" rx="3.5" ry="4.5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- eye (right side, facing right) -->
+  <ellipse cx="74" cy="40" rx="4" ry="4" fill="white"/>
+  <circle cx="75" cy="41" r="2" fill="#1A237E"/><circle cx="75.5" cy="40.3" r="0.8" fill="white"/>
+  <path d="M70 34 Q74 31 78 34" fill="none" stroke="#3D2B1F" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- mouth -->
+  <path d="M73 51 Q77 54 80 52" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- arm group (push forward) -->
+  <g id="cpress-arms" class="anim-el">
+    <path d="M80 95 Q110 92 136 90 Q138 98 136 102 Q110 104 80 106Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M80 106 Q104 110 128 108 Q132 116 128 120 Q104 118 80 116Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- machine handle -->
+    <path d="M136 86 L165 86 Q170 95 165 104 L136 102Z" fill="#3D2B1F" stroke="#212121" stroke-width="1"/>
+    <rect x="162" y="84" width="6" height="22" rx="3" fill="#212121"/>
+  </g>
+  <!-- muscle dots -->
+  <circle cx="60" cy="95" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="60" cy="112" r="5" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="100" cy="100" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 9. LEG RAISE — supine, legs go up ────────────────────────────────────
+  legRaise: `<svg viewBox="0 0 240 132" width="200" height="110">
+  <!-- mat -->
+  <rect x="16" y="100" width="172" height="8" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <rect x="16" y="107" width="172" height="4" rx="2" fill="#BBDEFB" opacity="0.5"/>
+  <!-- torso -->
+  <path d="M24 80 Q24 72 56 70 Q110 68 148 72 Q152 80 148 92 Q110 95 56 95 Q24 92 24 86Z" fill="#43A047" stroke="#2E7D32" stroke-width="0.8"/>
+  <!-- left arm (flat, resting above head) -->
+  <path d="M24 72 Q18 66 14 60 Q18 56 22 60 Q26 66 30 72Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- head (lying, facing right/up) -->
+  <ellipse cx="170" cy="82" rx="18" ry="16" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M153 74 Q156 62 170 60 Q184 62 186 74 Q180 66 170 65 Q160 66 153 74Z" fill="#3D2B1F"/>
+  <ellipse cx="170" cy="98" rx="4" ry="3" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="180" cy="79" rx="4" ry="4" fill="white"/>
+  <circle cx="181" cy="80" r="2" fill="#1A237E"/><circle cx="181.5" cy="79.3" r="0.8" fill="white"/>
+  <path d="M178 88 Q182 91 186 89" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- legs group (rotates up around hip) -->
+  <g id="lraise-legs" class="anim-el" style="transform-origin:100% 70%">
+    <!-- upper legs -->
+    <path d="M60 92 Q80 92 100 90 Q102 100 100 106 Q80 107 60 107Z" fill="#37474F"/>
+    <path d="M100 90 Q120 88 140 86 Q142 96 140 102 Q120 103 100 106Z" fill="#37474F"/>
+    <!-- lower legs -->
+    <path d="M100 106 Q106 118 108 124 Q118 126 122 124 Q120 118 118 106Z" fill="#37474F"/>
+    <path d="M140 102 Q146 114 148 120 Q158 122 162 120 Q160 114 158 102Z" fill="#37474F"/>
+    <!-- feet -->
+    <ellipse cx="110" cy="125" rx="12" ry="5" fill="#212121" transform="rotate(-5 110 125)"/>
+    <ellipse cx="152" cy="121" rx="12" ry="5" fill="#212121" transform="rotate(-5 152 121)"/>
+  </g>
+  <!-- muscle dots -->
+  <circle cx="78" cy="82" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="108" cy="80" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="90" cy="94" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 10. PLANK — forearm plank, side view ──────────────────────────────────
+  plank: `<svg viewBox="0 0 280 132" width="220" height="104">
+  <!-- mat -->
+  <rect x="18" y="104" width="248" height="8" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <rect x="18" y="111" width="248" height="4" rx="2" fill="#BBDEFB" opacity="0.5"/>
+  <!-- forearms on mat -->
+  <path d="M26 94 Q34 90 62 88 Q65 96 62 100 Q34 102 26 100Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <rect x="22" y="92" width="14" height="14" rx="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <rect x="48" y="90" width="14" height="14" rx="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- torso (straight line) -->
+  <path d="M60 66 Q130 58 210 72 Q212 82 210 86 Q130 72 60 80Z" fill="#43A047" stroke="#2E7D32" stroke-width="0.8"/>
+  <!-- legs -->
+  <path d="M186 80 Q198 82 210 84 Q212 92 210 96 Q198 94 186 90Z" fill="#37474F"/>
+  <path d="M210 84 Q222 86 238 90 Q240 98 238 102 Q222 98 210 96Z" fill="#37474F"/>
+  <!-- feet -->
+  <ellipse cx="239" cy="96" rx="12" ry="6" fill="#212121" transform="rotate(8 239 96)"/>
+  <!-- head (profile, facing left/forward) -->
+  <ellipse cx="46" cy="55" rx="18" ry="16" fill="#FFCBA4" stroke="#C68642" stroke-width="1" transform="rotate(-8 46 55)"/>
+  <!-- hair -->
+  <path d="M30 47 Q33 33 46 31 Q59 33 62 47 Q56 37 46 36 Q36 37 30 47Z" fill="#3D2B1F" transform="rotate(-8 46 39)"/>
+  <!-- ear -->
+  <ellipse cx="55" cy="64" rx="3.5" ry="4" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7" transform="rotate(-8 55 64)"/>
+  <!-- eye -->
+  <ellipse cx="36" cy="52" rx="4" ry="4" fill="white" transform="rotate(-8 36 52)"/>
+  <circle cx="36" cy="53" r="2" fill="#1A237E" transform="rotate(-8 36 53)"/>
+  <circle cx="36.5" cy="52.3" r="0.8" fill="white"/>
+  <!-- focused expression (eyebrow furrowed) -->
+  <path d="M32 46 Q36 42 40 45" fill="none" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round" transform="rotate(-8 36 45)"/>
+  <!-- muscle dots -->
+  <circle cx="118" cy="72" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="152" cy="74" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="100" cy="76" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 11. CHEST STRETCH — doorframe, arm on frame ───────────────────────────
+  chestStretch: `<svg viewBox="0 0 200 205" width="155" height="159">
+  <!-- doorframe -->
+  <rect x="14" y="0" width="16" height="205" rx="4" fill="#DADCE0" stroke="#BDBDBD" stroke-width="1"/>
+  <!-- legs -->
+  <path d="M80 162 Q77 180 74 200 Q81 204 87 200 Q89 182 90 164Z" fill="#37474F"/>
+  <path d="M104 162 Q107 180 110 200 Q116 204 111 200 Q109 182 106 164Z" fill="#37474F"/>
+  <!-- shorts -->
+  <path d="M74 136 Q72 154 78 164 Q92 168 110 164 Q116 154 114 136Z" fill="#455A64"/>
+  <!-- torso -->
+  <path d="M72 96 L70 138 Q92 143 118 138 L116 96 Q92 91 72 96Z" fill="#90A4AE" stroke="#607D8B" stroke-width="0.5"/>
+  <!-- neck -->
+  <path d="M84 85 L100 85 L100 96 L84 96Z" fill="#FFCBA4"/>
+  <!-- left arm on doorframe -->
+  <g id="cstretch-larm" class="anim-el">
+    <path d="M72 108 Q54 104 38 96 Q34 103 38 108 Q54 112 72 116Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M38 96 Q30 86 26 74 Q32 70 37 74 Q40 86 46 96Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- forearm resting on frame -->
+    <rect x="22" y="68" width="14" height="30" rx="6" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- right arm (relaxed, forward) -->
+  <path d="M116 108 Q134 112 148 120 Q150 128 148 132 Q134 128 116 122Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- head -->
+  <ellipse cx="92" cy="66" rx="20" ry="22" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M72 63 Q74 41 92 38 Q110 41 112 63 Q105 49 92 47 Q79 49 72 63Z" fill="#3D2B1F"/>
+  <ellipse cx="72" cy="67" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="112" cy="67" rx="4" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="84" cy="65" rx="5" ry="5" fill="white"/><ellipse cx="100" cy="65" rx="5" ry="5" fill="white"/>
+  <circle cx="85" cy="66" r="2.5" fill="#1A237E"/><circle cx="101" cy="66" r="2.5" fill="#1A237E"/>
+  <circle cx="85.8" cy="65.2" r="1" fill="white"/><circle cx="101.8" cy="65.2" r="1" fill="white"/>
+  <path d="M79 59 Q84 56 89 59" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M95 59 Q100 56 105 59" fill="none" stroke="#3D2B1F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M89 72 Q92 76 95 72" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M86 80 Q92 85 98 80" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- muscle dots -->
+  <circle cx="75" cy="108" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="58" cy="100" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 12. SPINAL TWIST — supine, knee crosses body ─────────────────────────
+  spinalTwist: `<svg viewBox="0 0 240 162" width="195" height="131">
+  <!-- mat -->
+  <rect x="18" y="110" width="178" height="8" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <rect x="18" y="117" width="178" height="4" rx="2" fill="#BBDEFB" opacity="0.5"/>
+  <!-- torso -->
+  <path d="M26 88 Q26 80 56 78 Q120 76 150 80 Q154 88 150 100 Q120 103 56 103 Q26 100 26 94Z" fill="#90A4AE" stroke="#607D8B" stroke-width="0.8"/>
+  <!-- head (lying, facing up slightly) -->
+  <ellipse cx="174" cy="90" rx="18" ry="16" fill="#FFCBA4" stroke="#C68642" stroke-width="1"/>
+  <!-- hair -->
+  <path d="M157 82 Q160 70 174 68 Q188 70 191 82 Q185 74 174 73 Q163 74 157 82Z" fill="#3D2B1F"/>
+  <ellipse cx="174" cy="106" rx="4" ry="3" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <ellipse cx="182" cy="87" rx="4" ry="4" fill="white"/>
+  <circle cx="183" cy="88" r="2" fill="#1A237E"/><circle cx="183.5" cy="87.3" r="0.8" fill="white"/>
+  <path d="M170 96 Q174 99 178 97" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- arm stretched out (left) -->
+  <path d="M26 84 Q18 78 14 70 Q18 66 22 70 Q26 78 32 84Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  <!-- static straight leg (left) -->
+  <path d="M28 98 Q32 112 34 118 Q42 120 46 118 Q44 112 42 98Z" fill="#37474F"/>
+  <path d="M42 98 Q45 108 47 115 Q54 117 57 115 Q55 108 52 98Z" fill="#37474F"/>
+  <!-- twisted knee group (right leg crossing over) -->
+  <g id="twist-knee" class="anim-el">
+    <path d="M100 98 Q106 88 120 80 Q126 86 124 92 Q110 98 106 106Z" fill="#37474F"/>
+    <path d="M106 106 Q112 118 114 124 Q122 126 126 124 Q124 118 120 106Z" fill="#37474F"/>
+    <ellipse cx="118" cy="124" rx="11" ry="5" fill="#212121" transform="rotate(-10 118 124)"/>
+  </g>
+  <!-- muscle dots -->
+  <circle cx="78" cy="86" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="106" cy="84" r="6" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`,
+
+  // ── 13. CHILD'S POSE — kneeling forward fold ─────────────────────────────
+  childsPose: `<svg viewBox="0 0 240 132" width="195" height="107">
+  <!-- mat -->
+  <rect x="16" y="108" width="212" height="8" rx="3" fill="#E8F0FE" opacity="0.9"/>
+  <rect x="16" y="115" width="212" height="4" rx="2" fill="#BBDEFB" opacity="0.5"/>
+  <!-- shins/knees on floor -->
+  <path d="M20 90 Q24 100 26 110 Q38 112 48 110 Q48 100 46 88Z" fill="#37474F"/>
+  <path d="M46 88 Q50 100 52 110 Q64 112 72 110 Q72 100 68 88Z" fill="#37474F"/>
+  <!-- seat / hips -->
+  <path d="M44 80 Q60 75 80 72 Q82 80 80 88 Q62 92 44 96 Q40 88 44 84Z" fill="#455A64"/>
+  <!-- torso (bending forward and down) -->
+  <path d="M78 72 Q110 62 148 60 Q150 70 148 76 Q110 78 78 88Z" fill="#90A4AE" stroke="#607D8B" stroke-width="0.8"/>
+  <!-- breathing group (subtle rise) -->
+  <g id="cposebreath" class="anim-el">
+    <!-- arms extended forward on floor -->
+    <path d="M148 62 Q174 56 198 52 Q200 60 198 64 Q174 68 148 72Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <path d="M148 68 Q174 64 198 60 Q200 68 198 72 Q174 76 148 78Z" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <!-- hands on floor -->
+    <ellipse cx="200" cy="61" rx="8" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+    <ellipse cx="200" cy="68" rx="8" ry="5" fill="#FFCBA4" stroke="#C68642" stroke-width="0.7"/>
+  </g>
+  <!-- head (bowed forward, profile facing right) -->
+  <ellipse cx="170" cy="74" rx="16" ry="14" fill="#FFCBA4" stroke="#C68642" stroke-width="1" transform="rotate(15 170 74)"/>
+  <!-- hair (hanging down) -->
+  <path d="M156 66 Q160 54 170 53 Q180 54 184 66 Q178 58 170 57 Q162 58 156 66Z" fill="#3D2B1F" transform="rotate(15 170 60)"/>
+  <!-- eye (closed, relaxed) -->
+  <path d="M176 71 Q180 69 184 71" fill="none" stroke="#C68642" stroke-width="1.5" stroke-linecap="round" transform="rotate(15 180 70)"/>
+  <!-- smile (relaxed) -->
+  <path d="M173 78 Q177 81 181 79" fill="none" stroke="#C68642" stroke-width="1.2" stroke-linecap="round" transform="rotate(15 177 79)"/>
+  <!-- muscle dots -->
+  <circle cx="108" cy="68" r="6" fill="#EA4335" class="muscle-pulse"/>
+  <circle cx="54" cy="88" r="5" fill="#EA4335" class="muscle-pulse"/>
+  </svg>`
+};
+
+// ============ YOUTUBE EXERCISE VIDEOS ============
+// id = YouTube video or Shorts ID · start/end in seconds (optional, for regular videos)
+const EXERCISE_VIDEOS = {
+  armCircles:    { id: 'PulZUNcnwuI' },
+  catCow:        { id: 'MSBOBAIeLqI' },
+  pullAparts:    { id: 'KvlCAx2Fk2U', end: 30 },
+  deadBug:       { id: 'RmFFH76kU-U' },
+  shoulderPress: { id: '2D0TyoHv_EY' },
+  chestRow:      { id: 'XLoIFFXjFyY', end: 30 },
+  latPull:       { id: 'oMJmAHRZXBk' },
+  chestPress:    { id: 'Nbh72taMf4w' },
+  legRaise:      { id: 'SuIxXbKnwx4', end: 30 },
+  plank:         { id: '6xWUlLvltvQ' },
+  chestStretch:  { id: 'Y1ZemKTRoEA', end: 30 },
+  spinalTwist:   { id: 'lyhWPzuGUHc' },
+  childsPose:    { id: 'vlbKaGclSfA' },
+};
+
+function buildVideoSrc(vid) {
+  const params = new URLSearchParams({
+    autoplay: 1, mute: 1, loop: 1, playlist: vid.id,
+    rel: 0, modestbranding: 1, start: vid.start || 0,
+  });
+  if (vid.end) params.set('end', vid.end);
+  return `https://www.youtube.com/embed/${vid.id}?${params}`;
+}
+
+// ============ ANIME.JS EXERCISE ANIMATIONS ============
+let _activeAnim = null;
+
+function stopExerciseAnim() {
+  if (_activeAnim) {
+    if (Array.isArray(_activeAnim)) _activeAnim.forEach(a => a.pause());
+    else _activeAnim.pause();
+    _activeAnim = null;
+  }
+}
+
+function startExerciseAnim(svgKey) {
+  stopExerciseAnim();
+  const fn = EXERCISE_ANIMS[svgKey];
+  if (fn) _activeAnim = fn();
+}
+
+const EXERCISE_ANIMS = {
+  armCircles: () => {
+    const a1 = anime({ targets: '#armc-larm', rotate: '1turn', duration: 2200, easing: 'linear', loop: true });
+    const a2 = anime({ targets: '#armc-rarm', rotate: '-1turn', duration: 2200, easing: 'linear', loop: true });
+    return [a1, a2];
+  },
+
+  catCow: () => anime({
+    targets: '#catcow-back',
+    d: [
+      { value: 'M62 68 C90 50, 130 50, 158 68' },
+      { value: 'M62 68 C90 86, 130 86, 158 68' }
+    ],
+    direction: 'alternate', loop: true, duration: 1800, easing: 'easeInOutSine'
+  }),
+
+  pullAparts: () => anime.timeline({ loop: true, easing: 'easeInOutQuad' })
+    .add({ targets: '#pulla-larm', translateX: -20, duration: 1000 })
+    .add({ targets: '#pulla-rarm', translateX: 20, duration: 1000 }, 0)
+    .add({ targets: '#pulla-larm', translateX: 0, duration: 800 }, 1300)
+    .add({ targets: '#pulla-rarm', translateX: 0, duration: 800 }, 1300),
+
+  deadBug: () => anime.timeline({ loop: true, easing: 'easeInOutSine' })
+    .add({ targets: '#dbug-rarm', translateY: -20, duration: 900 })
+    .add({ targets: '#dbug-lleg', translateY: 22, duration: 900 }, 0)
+    .add({ targets: '#dbug-rarm', translateY: 0, duration: 800 }, 1100)
+    .add({ targets: '#dbug-lleg', translateY: 0, duration: 800 }, 1100),
+
+  shoulderPress: () => anime.timeline({ loop: true, easing: 'easeInOutQuad' })
+    .add({ targets: ['#spress-larm', '#spress-rarm'], translateY: 22, duration: 900 })
+    .add({ targets: ['#spress-larm', '#spress-rarm'], translateY: 0, duration: 900 }),
+
+  chestRow: () => anime({
+    targets: '#crow-arm',
+    translateX: [0, -26],
+    direction: 'alternate', loop: true, duration: 1600, easing: 'easeInOutQuad'
+  }),
+
+  latPull: () => anime.timeline({ loop: true, easing: 'easeInOutQuad' })
+    .add({ targets: ['#lpull-bar', '#lpull-larm', '#lpull-rarm'], translateY: 28, duration: 900 })
+    .add({ targets: ['#lpull-bar', '#lpull-larm', '#lpull-rarm'], translateY: 0, duration: 900 }),
+
+  chestPress: () => anime({
+    targets: '#cpress-arms',
+    translateX: [-22, 0],
+    direction: 'alternate', loop: true, duration: 1600, easing: 'easeInOutQuad'
+  }),
+
+  legRaise: () => anime({
+    targets: '#lraise-legs',
+    rotate: [0, -40],
+    direction: 'alternate', loop: true, duration: 2000, easing: 'easeInOutSine'
+  }),
+
+  plank: () => anime({
+    targets: '#plank-torso',
+    opacity: [1, 0.7],
+    direction: 'alternate', loop: true, duration: 3000, easing: 'easeInOutSine'
+  }),
+
+  chestStretch: () => anime({
+    targets: '#cstretch-larm',
+    translateX: [0, -10],
+    direction: 'alternate', loop: true, duration: 2800, easing: 'easeInOutSine'
+  }),
+
+  spinalTwist: () => anime({
+    targets: '#twist-knee',
+    translateY: [-8, 6],
+    direction: 'alternate', loop: true, duration: 3000, easing: 'easeInOutSine'
+  }),
+
+  childsPose: () => anime({
+    targets: '#cposebreath',
+    translateY: [0, -5],
+    direction: 'alternate', loop: true, duration: 3500, easing: 'easeInOutSine'
+  }),
+};
+
+// Category icons for exercise thumbnails
+const CAT_ICONS = {
+  yellow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
+  red: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
+  blue: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`,
+  green: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  grey: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 12c4-4 8 4 12 0M6 3c4-4 8 4 12 0"/></svg>`
+};
+
+// ============ STATE ============
+const STORAGE_KEY = 'fahmi_coach_v2';
+let state = {
+  done: {},
+  checkins: [],
+  workout: DEFAULT_WORKOUT,
+  todayCheckin: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      // Guard against null/wrong-type nested fields
+      state.done = (saved.done && typeof saved.done === 'object' && !Array.isArray(saved.done)) ? saved.done : {};
+      state.checkins = Array.isArray(saved.checkins) ? saved.checkins : [];
+      state.workout = (saved.workout && typeof saved.workout === 'object') ? saved.workout : DEFAULT_WORKOUT;
+      state.todayCheckin = (saved.todayCheckin && typeof saved.todayCheckin === 'object') ? saved.todayCheckin : null;
+    }
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function clearAll() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = { done: {}, checkins: [], workout: DEFAULT_WORKOUT, todayCheckin: null };
+  renderAll();
+}
+
+// ============ NAVIGATION ============
+function goTo(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(`screen-${tab}`).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+  if (tab === 'progress') renderProgress();
+  if (tab === 'checkin') {
+    const d = new Date();
+    document.getElementById('checkin-date').textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  }
+  window.scrollTo(0, 0);
+}
+
+// ============ RENDERING ============
+function greeting() {
+  const h = new Date().getHours();
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+  if (h < 5) return `${day} night`;
+  if (h < 12) return `${day} morning`;
+  if (h < 18) return `${day} afternoon`;
+  return `${day} evening`;
+}
+function dayTitleText() {
+  const h = new Date().getHours();
+  if (h < 12) return "Let's get to it, Fahmi";
+  if (h < 18) return "Ready when you are, Fahmi";
+  return "Evening session, Fahmi";
+}
+
+function renderHeader() {
+  document.getElementById('greeting-text').textContent = greeting();
+  document.getElementById('day-title').textContent = dayTitleText();
+}
+
+function renderDataPills() {
+  const c = state.todayCheckin;
+  const pills = [
+    { id: 'pill-sleep', val: c?.sleep ? `${c.sleep}h` : '—', cls: c?.sleep ? (parseFloat(c.sleep) < 6.5 ? 'warn' : parseFloat(c.sleep) >= 7 ? 'good' : '') : 'empty' },
+    { id: 'pill-rhr', val: c?.rhr || '—', cls: c?.rhr ? '' : 'empty' },
+    { id: 'pill-sore', val: c?.soreness || '—', cls: c?.soreness ? (parseInt(c.soreness) > 4 ? 'warn' : '') : 'empty' },
+    { id: 'pill-energy', val: c?.energy || '—', cls: c?.energy ? (parseInt(c.energy) >= 7 ? 'good' : parseInt(c.energy) <= 4 ? 'warn' : '') : 'empty' }
+  ];
+  pills.forEach(p => {
+    const el = document.getElementById(p.id);
+    el.className = `data-pill ${p.cls}`;
+    el.querySelector('.v').textContent = p.val;
+  });
+}
+
+function renderExRow(ex, idx, section) {
+  const key = `${section}-${idx}`;
+  const doneSets = state.done[key] || 0;
+  const allDone = doneSets >= ex.sets;
+  const category = ex.category;
+  const badge = section === 'main'
+    ? `<span class="ex-badge b-${category}">${category === 'red' ? 'Push' : category === 'blue' ? 'Pull' : category === 'green' ? 'Core' : ''}</span>`
+    : '';
+
+  return `
+    <div class="ex-row ${allDone ? 'done' : ''}" id="row-${key}" role="button" tabindex="0"
+      onclick="toggleExpand('${key}')" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExpand('${key}')">
+      <div class="ex-thumb ${category}">${CAT_ICONS[category] || ''}</div>
+      <div class="ex-info">
+        <p class="ex-name">${ex.name}</p>
+        <p class="ex-meta">${ex.detail}</p>
+      </div>
+      ${badge || `<div class="ex-check ${allDone ? 'done' : ''}" aria-hidden="true">${allDone ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><path d="M5 12l5 5L20 7"/></svg>' : ''}</div>`}
+    </div>
+    <div class="expanded-card" id="exp-${key}" aria-hidden="${!allDone}">
+      <div class="demo-frame">${EXERCISE_VIDEOS[ex.svg]
+        ? `<iframe class="ex-video" data-src="${buildVideoSrc(EXERCISE_VIDEOS[ex.svg])}"
+            title="${ex.name} demonstration" allow="autoplay; encrypted-media" allowfullscreen></iframe>`
+        : SVGS[ex.svg] || ''
+      }</div>
+      <div class="cue-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2z"/><path d="M10 22h4"/></svg>
+        <span>${ex.cue}</span>
+      </div>
+      ${ex.rest ? `<div class="cue-row rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>${ex.rest}</span></div>` : ''}
+      <div class="set-pills">
+        ${Array.from({length: ex.sets}, (_, i) => {
+          const isDone = doneSets > i;
+          const isNext = i === doneSets; // next set to complete
+          return `<button class="set-pill ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); toggleSet('${key}', ${i+1})"
+            aria-label="${isDone ? 'Undo' : 'Complete'} set ${i+1}"
+            ${!isDone && !isNext && i > 0 ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>
+            ${isDone ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="13" height="13"><path d="M5 12l5 5L20 7"/></svg>' : ''} Set ${i+1}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkout() {
+  const w = state.workout;
+  if (!w) {
+    document.getElementById('workout-content').innerHTML = `
+      <div class="no-workout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p>No workout loaded yet, Fahmi.<br/>Log your morning check-in to get today's plan.</p>
+        <div style="padding: 0 40px;"><button class="btn-primary" onclick="goTo('checkin')">Start check-in</button></div>
+      </div>`;
+    return;
+  }
+  const warmupHtml = w.warmup.map((ex, i) => renderExRow(ex, i, 'warmup')).join('');
+  const mainHtml = w.main.map((ex, i) => renderExRow(ex, i, 'main')).join('');
+  const cooldownHtml = w.cooldown.map((ex, i) => renderExRow(ex, i, 'cooldown')).join('');
+
+  const totalSets = [...w.warmup, ...w.main, ...w.cooldown].reduce((sum, ex) => sum + ex.sets, 0);
+  const doneSets = Object.values(state.done).reduce((a, b) => a + b, 0);
+  const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+
+  document.getElementById('workout-content').innerHTML = `
+    <div class="hero">
+      <div class="hero-label">Today's session</div>
+      <div class="hero-title">${w.title}</div>
+      <p class="hero-why">${w.why}</p>
+      <div class="hero-stats">
+        <span class="hero-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${w.duration} min</span>
+        <span class="hero-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>${w.difficulty}/10</span>
+        <span class="hero-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>${[...w.warmup, ...w.main, ...w.cooldown].length} moves</span>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Warm-up</span><span class="section-time">5 min</span></div>
+    <div class="ex-list">${warmupHtml}</div>
+
+    <div class="section-title"><span>Main work</span><span class="section-time">35 min</span></div>
+    <div class="ex-list">${mainHtml}</div>
+
+    <div class="section-title"><span>Cool-down</span><span class="section-time">5 min</span></div>
+    <div class="ex-list">${cooldownHtml}</div>
+
+    <div class="progress-section">
+      <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%"></div></div>
+      <div class="progress-text">${doneSets} of ${totalSets} sets done · ${pct}%</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="addToCalendar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Add to Google Calendar
+      </button>
+      <button class="btn-secondary" onclick="resetWorkout()">Reset progress</button>
+    </div>
+  `;
+}
+
+function toggleExpand(key) {
+  const exp = document.getElementById(`exp-${key}`);
+  const row = document.getElementById(`row-${key}`);
+  const wasOpen = exp.classList.contains('open');
+
+  // Close all open cards and stop their videos
+  document.querySelectorAll('.expanded-card.open').forEach(c => {
+    const iframe = c.querySelector('.ex-video');
+    if (iframe) iframe.src = '';
+    c.classList.remove('open');
+  });
+  document.querySelectorAll('.ex-row').forEach(r => r.classList.remove('expanded'));
+
+  if (!wasOpen) {
+    exp.classList.add('open');
+    row.classList.add('expanded');
+    // Lazy-load the YouTube video
+    const iframe = exp.querySelector('.ex-video');
+    if (iframe && iframe.dataset.src) iframe.src = iframe.dataset.src;
+  }
+}
+
+// Sequential set completion: set N requires sets 1..N-1 to be done first
+function toggleSet(key, setNum) {
+  const cur = state.done[key] || 0;
+  if (cur >= setNum) {
+    // Undo: only allow undoing the most recently completed set
+    if (cur === setNum) state.done[key] = setNum - 1;
+  } else if (setNum === cur + 1) {
+    // Can only advance to the next set in sequence
+    state.done[key] = setNum;
+  }
+  saveState();
+
+  // Re-render and reopen without a setTimeout race
+  const expandedKey = key;
+  renderWorkout();
+  const exp = document.getElementById(`exp-${expandedKey}`);
+  const row = document.getElementById(`row-${expandedKey}`);
+  if (exp && row) {
+    exp.classList.add('open');
+    row.classList.add('expanded');
+    // Restore video after re-render
+    const iframe = exp.querySelector('.ex-video');
+    if (iframe && iframe.dataset.src) iframe.src = iframe.dataset.src;
+  }
+}
+
+function resetWorkout() {
+  if (!confirm("Reset today's progress?")) return;
+  state.done = {};
+  saveState();
+  renderWorkout();
+}
+
+function addToCalendar() {
+  const w = state.workout;
+  const today = new Date();
+  const start = new Date(today);
+  start.setHours(7, 0, 0, 0);
+  if (start < today) start.setDate(start.getDate() + 1);
+  const end = new Date(start.getTime() + (w.duration || 45) * 60000);
+  // Use UTC format with Z suffix for unambiguous Google Calendar parsing
+  const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const text = encodeURIComponent(`Workout — ${w.title}`);
+  const exercises = [...w.warmup, ...w.main, ...w.cooldown].map(e => `• ${e.name} — ${e.detail}`).join('\n');
+  const details = encodeURIComponent(`Why this plan:\n${w.why}\n\nExercises:\n${exercises}\n\nFrom Fahmi's Coach`);
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${fmt(start)}/${fmt(end)}&details=${details}`;
+  window.open(url, '_blank');
+}
+
+// ============ CHECK-IN ============
+async function submitCheckin() {
+  const sleep = document.getElementById('in-sleep').value;
+  const rhr = document.getElementById('in-rhr').value;
+  const sore = document.getElementById('in-sore').value;
+  const where = document.getElementById('in-where').value || 'none';
+  const energy = document.getElementById('in-energy').value;
+  if (!sleep || !rhr || !sore || !energy) { alert("Fill in sleep, RHR, soreness, and energy first."); return; }
+  const today = localDateString();
+  const checkin = { date: today, sleep, rhr, soreness: sore, where, energy };
+  state.checkins = state.checkins.filter(c => c.date !== today);
+  state.checkins.push(checkin);
+  state.todayCheckin = checkin;
+  saveState();
+
+  const prompt = `Morning check-in for ${today}:
+- Sleep: ${sleep} hrs
+- RHR: ${rhr} bpm
+- Soreness: ${sore}/10 (${where})
+- Energy: ${energy}/10
+
+Please give me today's workout as a JSON object in exactly this format (no extra text, just the JSON):
+{
+  "title": "session title",
+  "why": "brief reason based on my numbers",
+  "duration": 45,
+  "difficulty": 5,
+  "warmup": [{"name":"...","detail":"...","svg":"armCircles","category":"yellow","cue":"...","sets":1}],
+  "main": [{"name":"...","detail":"2 × 10 · weight","svg":"shoulderPress","category":"red","cue":"...","rest":"Rest 90 sec.","sets":2,"muscles":["..."]}],
+  "cooldown": [{"name":"...","detail":"...","svg":"childsPose","category":"grey","cue":"...","sets":1}]
+}
+Valid svg keys: armCircles catCow pullAparts deadBug shoulderPress chestRow latPull chestPress legRaise plank chestStretch spinalTwist childsPose
+Valid categories: yellow (warmup) red (push) blue (pull) green (core) grey (cooldown)`;
+
+  try {
+    await navigator.clipboard.writeText(prompt);
+    alert("Saved ✓  Your check-in prompt is copied to clipboard.\n\nPaste it to your coach → copy the JSON response → tap \"Load coach's plan\" on the Today tab.");
+  } catch(e) {
+    // Fallback for browsers without clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = prompt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch(e2) {}
+    document.body.removeChild(ta);
+    alert("Saved ✓  Your check-in prompt is ready.\n\nPaste it to your coach → copy the JSON response → tap \"Load coach's plan\" on the Today tab.");
+  }
+  renderDataPills();
+  goTo('today');
+}
+
+function saveCheckinOnly() {
+  const sleep = document.getElementById('in-sleep').value;
+  const rhr = document.getElementById('in-rhr').value;
+  const sore = document.getElementById('in-sore').value;
+  const where = document.getElementById('in-where').value || 'none';
+  const energy = document.getElementById('in-energy').value;
+  if (!sleep || !rhr || !sore || !energy) { alert("Fill in all four numbers first."); return; }
+  const today = localDateString();
+  const checkin = { date: today, sleep, rhr, soreness: sore, where, energy };
+  state.checkins = state.checkins.filter(c => c.date !== today);
+  state.checkins.push(checkin);
+  state.todayCheckin = checkin;
+  saveState();
+  alert("Saved.");
+  renderDataPills();
+}
+
+// ============ LOAD WORKOUT FROM COACH ============
+function openPlanModal() {
+  document.getElementById('load-modal').classList.remove('hidden');
+  document.getElementById('plan-paste').value = '';
+  document.getElementById('plan-paste').focus();
+}
+function closePlanModal() {
+  document.getElementById('load-modal').classList.add('hidden');
+}
+function loadFromPaste() {
+  const raw = document.getElementById('plan-paste').value.trim();
+  if (!raw) { alert("Paste your coach's JSON first."); return; }
+  try {
+    const plan = JSON.parse(raw);
+    if (!plan.title || !Array.isArray(plan.warmup) || !Array.isArray(plan.main) || !Array.isArray(plan.cooldown)) {
+      throw new Error("Missing required fields");
+    }
+    state.workout = { ...plan, date: localDateString() };
+    state.done = {};
+    saveState();
+    closePlanModal();
+    renderWorkout();
+    alert(`Loaded: "${plan.title}"`);
+  } catch(e) {
+    alert("Couldn't parse that JSON. Make sure you copied the full response from your coach — it should start with { and end with }.");
+  }
+}
+// Close modal on overlay click
+document.getElementById('load-modal').addEventListener('click', function(e) {
+  if (e.target === this) closePlanModal();
+});
+
+// ============ PROGRESS ============
+// Use local date string to avoid timezone off-by-one issues in streak calc
+function localDateString(date) {
+  const d = date || new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function renderProgress() {
+  const recent = state.checkins.slice(-7);
+  if (recent.length) {
+    const avgSleep = recent.reduce((s, c) => s + (parseFloat(c.sleep) || 0), 0) / recent.length;
+    const avgRhr = recent.reduce((s, c) => s + (parseFloat(c.rhr) || 0), 0) / recent.length;
+    document.getElementById('stat-sleep').textContent = `${avgSleep.toFixed(1)}h`;
+    document.getElementById('stat-rhr').textContent = `${Math.round(avgRhr)}`;
+  } else {
+    document.getElementById('stat-sleep').textContent = '—';
+    document.getElementById('stat-rhr').textContent = '—';
+  }
+  document.getElementById('stat-checkins').textContent = state.checkins.length;
+
+  // Streak: use local date strings to avoid timezone mismatch
+  const dates = new Set(state.checkins.map(c => c.date));
+  let streak = 0;
+  const cur = new Date();
+  for (let i = 0; i < 365; i++) {
+    const ds = localDateString(cur);
+    if (dates.has(ds)) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  document.getElementById('stat-streak').textContent = streak;
+
+  const list = document.getElementById('history-list');
+  if (state.checkins.length === 0) {
+    list.innerHTML = '<div class="empty">No check-ins logged yet.<br/>Open Check-in and log your first numbers.</div>';
+  } else {
+    list.innerHTML = state.checkins.slice(-14).reverse().map(c => {
+      // Parse date parts to avoid timezone offset in display
+      const [y, mo, da] = c.date.split('-').map(Number);
+      const d = new Date(y, mo - 1, da);
+      const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      return `
+        <div class="history-row">
+          <span class="history-date">${label}</span>
+          <span class="history-tags">
+            <span class="tag" style="background:#E8F0FE;color:#174EA6;">${c.sleep}h</span>
+            <span class="tag" style="background:#FCE8E6;color:#B31412;">${c.rhr} bpm</span>
+            <span class="tag" style="background:#FEF7E0;color:#B06000;">E${c.energy}</span>
+          </span>
+        </div>`;
+    }).join('');
+  }
+}
+
+// ============ INIT ============
+function renderAll() {
+  renderHeader();
+  renderDataPills();
+  renderWorkout();
+}
+
+function hydrateCheckinForm() {
+  if (state.todayCheckin) {
+    const c = state.todayCheckin;
+    if (c.date === localDateString()) {
+      document.getElementById('in-sleep').value = c.sleep;
+      document.getElementById('in-rhr').value = c.rhr;
+      document.getElementById('in-sore').value = c.soreness;
+      document.getElementById('in-where').value = c.where;
+      document.getElementById('in-energy').value = c.energy;
+    } else {
+      state.todayCheckin = null;
+      saveState();
+    }
+  }
+}
+
+loadState();
+hydrateCheckinForm();
+renderAll();
+</script>
+</body>
+</html>
